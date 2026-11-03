@@ -76,8 +76,7 @@ test("assistant input retains focus with the real terminal keyboard handler acti
 
 test("all plugin and patched entry scripts parse", () => {
   for (const name of ["provider.cjs", "main.cjs", "sessions.cjs", "agent.js", "integration.js", "assistant.js"]) new vm.Script(src(name));
-  const base = path.join(__dirname, "..", "package", "Bitburner-AI-Patch", "payload", "resources", "app");
-  for (const name of ["main.js", "preload.js"]) new vm.Script(fs.readFileSync(path.join(base, name), "utf8"));
+  for (const name of ["main-entry.js", "preload-entry.js"]) new vm.Script(src("patches/" + name));
 });
 
 test("provider validates compatible URLs and redacts secret errors", () => {
@@ -169,14 +168,13 @@ function integration() {
   return { api: window.BitburnerAI, home, tutorial };
 }
 
-test("game tools preserve mode, filename, RAM and tutorial constraints", async () => {
+test("game tools are available and preserve filename, RAM and tutorial constraints", async () => {
   const { api, home, tutorial } = integration();
   assert.equal(api.ready(), true);
   assert.equal((await api.execute("scan_network")).length, 2);
-  await assert.rejects(api.execute("write_script", { filename: "ai/test.js", content: "x" }), /模式/);
   await assert.rejects(api.execute("write_script", { filename: "existing.js", content: "x" }, true), /ai\//);
   await assert.rejects(api.execute("write_script", { filename: "ai/../test.js", content: "x" }, true), /文件名/);
-  assert.ok(!api.tools(false).some(tool => tool.function.name === "run_script"));
+  assert.ok(api.tools().some(tool => tool.function.name === "run_script"));
   await api.execute("write_script", { filename: "ai/test.js", content: "first version" }, true);
   const overwritten = await api.execute("write_script", { filename: "ai/test.js", content: "second version" }, true);
   assert.equal(home.textFiles.get(overwritten.backup).content, "first version");

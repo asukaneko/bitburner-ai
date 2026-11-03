@@ -1,6 +1,6 @@
 {
   "name": "bitburner-local-ai-assistant",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "scripts": {
     "build": "node scripts/build-package.cjs",
@@ -15,7 +15,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "http://192.168.100.196:3000/asuka/bitburner-ai.git"
+    "url": "https://github.com/asukaneko/bitburner-ai.git"
   },
   "devDependencies": {
     "jsdom": "27.0.1"

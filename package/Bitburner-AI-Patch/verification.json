@@ -1,9 +1,0 @@
-{
-  "version": "1.4.0",
-  "testsPassed": 17,
-  "upgradeFrom": "1.0.0",
-  "upgradeAndRestorePassed": true,
-  "freshInstallAndRestorePassed": true,
-  "maxTaskRounds": 200,
-  "realGameWindowValidation": false
-}

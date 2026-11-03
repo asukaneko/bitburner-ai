@@ -3,3 +3,6 @@
 # The installer verifies these exact bytes using SHA-256.
 package/** -text whitespace=cr-at-eol
 package/Bitburner-AI-Patch/third-party-licenses/** -whitespace
+# Upstream release fixtures are checked against their published byte hashes.
+tests/fixtures/zh-cn-v1.2/** -text -whitespace
+tests/fixtures/preload-3.0.1.js -text -whitespace
